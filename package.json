@@ -1,0 +1,47 @@
+{
+    "name": "openharmony-idl-language",
+    "displayName": "OpenHarmony IDL",
+    "description": "Syntax highlighting for the OpenHarmony Interface Definition Language.",
+    "version": "0.1.2",
+    "engines": {
+        "vscode": "^1.52.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "keywords": [
+        "OpenHarmonyIDL",
+        "OpenHarmony"
+    ],
+    "publisher": "Mupceet",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/mupceet/openharmony-idl.git"
+    },
+    "license": "Apache-2.0",
+    "contributes": {
+        "languages": [
+            {
+                "id": "oh-idl",
+                "aliases": [
+                    "OpenHarmonyIDL",
+                    "ohidl"
+                ],
+                "extensions": [
+                    ".idl"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "oh-idl",
+                "scopeName": "source.oh-idl",
+                "path": "./syntaxes/idl.tmLanguage.json"
+            }
+        ]
+    },
+    "devDependencies": {
+        "js-yaml": "^4.1.1"
+    }
+}
