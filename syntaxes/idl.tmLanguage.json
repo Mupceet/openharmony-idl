@@ -402,7 +402,7 @@
         },
         {
           "name": "storage.modifier.aidl",
-          "match": "oneway"
+          "match": "oneway|cacheable|ipccode|ipcincapacity|ipcoutcapacity"
         },
         {
           "name": "keyword.operator.assignment.aidl",
