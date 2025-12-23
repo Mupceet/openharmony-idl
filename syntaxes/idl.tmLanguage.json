@@ -33,64 +33,6 @@
         }
       ]
     },
-    "annotation": {
-      "patterns": [
-        {
-          "name": "storage.type.annotation.aidl",
-          "begin": "(@)([_a-zA-Z][_a-zA-Z0-9]*)\\s*(\\()",
-          "beginCaptures": {
-            "1": {
-              "name": "punctuation.definition.annotation.aidl"
-            },
-            "2": {
-              "name": "meta.annotation.identifier.aidl"
-            },
-            "3": {
-              "name": "punctuation.definition.parameters.begin.aidl"
-            }
-          },
-          "end": "(\\))",
-          "endCaptures": {
-            "1": {
-              "name": "punctuation.definition.parameters.end.aidl"
-            }
-          },
-          "contentName": "meta.annotation.parameters.aidl",
-          "patterns": [
-            {
-              "include": "#comments"
-            },
-            {
-              "name": "punctuation.separator.parameter.method.aidl",
-              "match": ","
-            },
-            {
-              "name": "keyword.operator.assignment.aidl",
-              "match": "="
-            },
-            {
-              "include": "#const_expr"
-            },
-            {
-              "name": "variable.parameter.aidl",
-              "match": "[_a-zA-Z][_a-zA-Z0-9]*"
-            }
-          ]
-        },
-        {
-          "match": "(@)([_a-zA-Z][_a-zA-Z0-9]*)",
-          "name": "storage.type.annotation.aidl",
-          "captures": {
-            "1": {
-              "name": "punctuation.definition.annotation.aidl"
-            },
-            "2": {
-              "name": "meta.annotation.identifier.aidl"
-            }
-          }
-        }
-      ]
-    },
     "comments": {
       "patterns": [
         {
@@ -109,9 +51,6 @@
     },
     "decls": {
       "patterns": [
-        {
-          "include": "#annotation"
-        },
         {
           "name": "punctuation.section.braces.end.aidl",
           "match": "(\\})"
@@ -272,9 +211,6 @@
     "type": {
       "patterns": [
         {
-          "include": "#annotation"
-        },
-        {
           "match": "\\b(void|boolean|byte|char|short|int|long|float|double)\\b",
           "name": "storage.type.aidl"
         },
@@ -420,9 +356,6 @@
     },
     "method_decl": {
       "patterns": [
-        {
-          "include": "#annotation"
-        },
         {
           "include": "#type"
         },
