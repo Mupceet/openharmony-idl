@@ -88,7 +88,7 @@ repository:
             name: punctuation.section.braces.begin.aidl
       - name: meta.sequenceable.aidl
         match: >-
-          (sequenceable)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.\.?[_a-zA-Z][_a-zA-Z0-9]*)*)\s*(?:(<)((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\s*,\s*[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?((\{)|(;))?
+          (sequenceable|rawdata)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.\.?[_a-zA-Z][_a-zA-Z0-9]*)*)\s*(?:(<)((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\s*,\s*[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?((\{)|(;))?
         captures:
           '1':
             name: storage.type.sequenceable.aidl
