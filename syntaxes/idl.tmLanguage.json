@@ -118,8 +118,8 @@
         },
         {
           "name": "meta.interface.aidl",
-          "match": "(?:(oneway)\\s+)?(interface)\\s+([_a-zA-Z][_a-zA-Z0-9]*)\\s*(\\{)",
-          "captures": {
+          "begin": "(?:(\\[callback\\])\\s+)?(interface)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.+[_a-zA-Z][_a-zA-Z0-9]*)*)\\s*(<)?",
+          "beginCaptures": {
             "1": {
               "name": "storage.modifier.aidl"
             },
@@ -130,14 +130,31 @@
               "name": "entity.name.type.interface.aidl"
             },
             "4": {
+              "name": "punctuation.definition.generic.begin.aidl"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ],
+          "end": "(>)?\\s*((\\{)|(;))?",
+          "endCaptures": {
+            "1": {
+              "name": "punctuation.definition.generic.end.aidl"
+            },
+            "2": {
               "name": "punctuation.section.braces.begin.aidl"
+            },
+            "3": {
+              "name": "punctuation.terminator.aidl"
             }
           }
         },
         {
           "name": "meta.sequenceable.aidl",
-          "match": "(sequenceable|rawdata)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.\\.?[_a-zA-Z][_a-zA-Z0-9]*)*)\\s*(?:(<)((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\s*,\\s*[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\\s*)?((\\{)|(;))?",
-          "captures": {
+          "begin": "(sequenceable|rawdata)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.+[_a-zA-Z][_a-zA-Z0-9]*)*)\\s*(<)?",
+          "beginCaptures": {
             "1": {
               "name": "storage.type.sequenceable.aidl"
             },
@@ -146,17 +163,22 @@
             },
             "3": {
               "name": "punctuation.definition.generic.begin.aidl"
-            },
-            "4": {
-              "name": "entity.name.other.aidl"
-            },
-            "5": {
+            }
+          },
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ],
+          "end": "(>)?\\s*((\\{)|(;))?",
+          "endCaptures": {
+            "1": {
               "name": "punctuation.definition.generic.end.aidl"
             },
-            "6": {
+            "2": {
               "name": "punctuation.section.braces.begin.aidl"
             },
-            "7": {
+            "3": {
               "name": "punctuation.terminator.aidl"
             }
           }
