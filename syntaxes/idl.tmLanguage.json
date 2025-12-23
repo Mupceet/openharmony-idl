@@ -135,14 +135,14 @@
           }
         },
         {
-          "name": "meta.parcelable.aidl",
-          "match": "(parcelable)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.([_a-zA-Z][_a-zA-Z0-9]*))*)\\s*(?:(<)((:?[_a-zA-Z][_a-zA-Z0-9]*)(:?,\\s+[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\\s*)?(\\{)",
+          "name": "meta.sequenceable.aidl",
+          "match": "(sequenceable)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.\\.?[_a-zA-Z][_a-zA-Z0-9]*)*)\\s*(?:(<)((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\s*,\\s*[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\\s*)?((\\{)|(;))?",
           "captures": {
             "1": {
-              "name": "storage.type.parcelable.aidl"
+              "name": "storage.type.sequenceable.aidl"
             },
             "2": {
-              "name": "entity.name.type.parcelable.aidl"
+              "name": "entity.name.type.sequenceable.aidl"
             },
             "3": {
               "name": "punctuation.definition.generic.begin.aidl"
@@ -155,44 +155,8 @@
             },
             "6": {
               "name": "punctuation.section.braces.begin.aidl"
-            }
-          }
-        },
-        {
-          "name": "meta.parcelable.aidl",
-          "match": "(parcelable)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.([_a-zA-Z][_a-zA-Z0-9]*))*)\\s*(?:(<)((:?[_a-zA-Z][_a-zA-Z0-9]*)(:?,\\s+[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\\s*)?(;)",
-          "captures": {
-            "1": {
-              "name": "storage.type.parcelable.aidl"
             },
-            "2": {
-              "name": "entity.name.type.parcelable.aidl"
-            },
-            "3": {
-              "name": "punctuation.definition.generic.begin.aidl"
-            },
-            "4": {
-              "name": "entity.name.other.aidl"
-            },
-            "5": {
-              "name": "punctuation.definition.generic.end.aidl"
-            },
-            "6": {
-              "name": "punctuation.terminator.aidl"
-            }
-          }
-        },
-        {
-          "name": "meta.parcelable.aidl",
-          "match": "(parcelable)\\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\\.([_a-zA-Z][_a-zA-Z0-9]*))*)\\s*(;)?",
-          "captures": {
-            "1": {
-              "name": "storage.type.parcelable.aidl"
-            },
-            "2": {
-              "name": "entity.name.type.parcelable.aidl"
-            },
-            "3": {
+            "7": {
               "name": "punctuation.terminator.aidl"
             }
           }
@@ -580,12 +544,6 @@
           }
         }
       ]
-    },
-    "multi_line_comment__1": {
-      "patterns": []
-    },
-    "multi_line_comment__2": {
-      "patterns": []
     },
     "numeric": {
       "patterns": [

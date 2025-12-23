@@ -86,14 +86,14 @@ repository:
             name: entity.name.type.interface.aidl
           '4':
             name: punctuation.section.braces.begin.aidl
-      - name: meta.parcelable.aidl
+      - name: meta.sequenceable.aidl
         match: >-
-          (parcelable)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))*)\s*(?:(<)((:?[_a-zA-Z][_a-zA-Z0-9]*)(:?,\s+[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?(\{)
+          (sequenceable)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.\.?[_a-zA-Z][_a-zA-Z0-9]*)*)\s*(?:(<)((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\s*,\s*[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?((\{)|(;))?
         captures:
           '1':
-            name: storage.type.parcelable.aidl
+            name: storage.type.sequenceable.aidl
           '2':
-            name: entity.name.type.parcelable.aidl
+            name: entity.name.type.sequenceable.aidl
           '3':
             name: punctuation.definition.generic.begin.aidl
           '4':
@@ -102,31 +102,7 @@ repository:
             name: punctuation.definition.generic.end.aidl
           '6':
             name: punctuation.section.braces.begin.aidl
-      - name: meta.parcelable.aidl
-        match: >-
-          (parcelable)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))*)\s*(?:(<)((:?[_a-zA-Z][_a-zA-Z0-9]*)(:?,\s+[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?(;)
-        captures:
-          '1':
-            name: storage.type.parcelable.aidl
-          '2':
-            name: entity.name.type.parcelable.aidl
-          '3':
-            name: punctuation.definition.generic.begin.aidl
-          '4':
-            name: entity.name.other.aidl
-          '5':
-            name: punctuation.definition.generic.end.aidl
-          '6':
-            name: punctuation.terminator.aidl
-      - name: meta.parcelable.aidl
-        match: >-
-          (parcelable)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))*)\s*(;)?
-        captures:
-          '1':
-            name: storage.type.parcelable.aidl
-          '2':
-            name: entity.name.type.parcelable.aidl
-          '3':
+          '7':
             name: punctuation.terminator.aidl
       - name: meta.parcelable.aidl
         match: '(cpp_header|ndk_header|rust_type)\s*(")([^\"]*)(")'
@@ -331,10 +307,6 @@ repository:
         endCaptures:
           '1':
             name: punctuation.definition.comment.aidl
-  multi_line_comment__1:
-    patterns: []
-  multi_line_comment__2:
-    patterns: []
   numeric:
     patterns:
       - match: '(0[x\x{007c}X][0-9a-fA-F]+[lL]?)'
