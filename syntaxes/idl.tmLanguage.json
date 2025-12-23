@@ -306,6 +306,10 @@
           },
           "patterns": [
             {
+              "match": ",",
+              "name": "punctuation.separator.type.aidl"
+            },
+            {
               "include": "#type"
             }
           ]

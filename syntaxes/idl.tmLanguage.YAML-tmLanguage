@@ -187,6 +187,8 @@ repository:
           '1':
             name: punctuation.definition.generic.end.aidl
         patterns:
+          - match: ','
+            name: punctuation.separator.type.aidl
           - include: '#type'
   import:
     patterns:
