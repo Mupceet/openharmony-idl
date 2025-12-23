@@ -29,105 +29,105 @@ repository:
       - include: '#import'
       - include: '#decls'
       - match: '([^\s])'
-        name: invalid.illegal.aidl
+        name: invalid.illegal.idl
   comments:
     patterns:
       - include: '#multi_line_comment'
       - match: (//).*
-        name: comment.line.double-slash.aidl
+        name: comment.line.double-slash.idl
         captures:
           '1':
-            name: punctuation.definition.comment.aidl
+            name: punctuation.definition.comment.idl
   decls:
     patterns:
-      - name: punctuation.section.braces.end.aidl
+      - name: punctuation.section.braces.end.idl
         match: '(\})'
-      - name: meta.interface.aidl
+      - name: meta.interface.idl
         begin: >-
           (?:(\[callback\])\s+)?(interface)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.+[_a-zA-Z][_a-zA-Z0-9]*)*)\s*(<)?
         beginCaptures:
           '1':
-            name: storage.modifier.aidl
+            name: storage.modifier.idl
           '2':
-            name: storage.type.interface.aidl
+            name: storage.type.interface.idl
           '3':
-            name: entity.name.type.interface.aidl
+            name: entity.name.type.interface.idl
           '4':
-            name: punctuation.definition.generic.begin.aidl
+            name: punctuation.definition.generic.begin.idl
         patterns:
           - include: '#type'
         end: '(>)?\s*((\{)|(;))?'
         endCaptures:
           '1':
-            name: punctuation.definition.generic.end.aidl
+            name: punctuation.definition.generic.end.idl
           '2':
-            name: punctuation.section.braces.begin.aidl
+            name: punctuation.section.braces.begin.idl
           '3':
-            name: punctuation.terminator.aidl
-      - name: meta.sequenceable.aidl
+            name: punctuation.terminator.idl
+      - name: meta.sequenceable.idl
         begin: >-
           (sequenceable|rawdata)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.+[_a-zA-Z][_a-zA-Z0-9]*)*)\s*(<)?
         beginCaptures:
           '1':
-            name: storage.type.sequenceable.aidl
+            name: storage.type.sequenceable.idl
           '2':
-            name: entity.name.type.sequenceable.aidl
+            name: entity.name.type.sequenceable.idl
           '3':
-            name: punctuation.definition.generic.begin.aidl
+            name: punctuation.definition.generic.begin.idl
         patterns:
           - include: '#type'
         end: '(>)?\s*((\{)|(;))?'
         endCaptures:
           '1':
-            name: punctuation.definition.generic.end.aidl
+            name: punctuation.definition.generic.end.idl
           '2':
-            name: punctuation.section.braces.begin.aidl
+            name: punctuation.section.braces.begin.idl
           '3':
-            name: punctuation.terminator.aidl
-      - name: meta.parcelable.aidl
+            name: punctuation.terminator.idl
+      - name: meta.parcelable.idl
         match: '(cpp_header|ndk_header|rust_type)\s*(")([^\"]*)(")'
         captures:
           '1':
-            name: keyword.aidl
+            name: keyword.idl
           '2':
-            name: punctuation.definition.string.begin.aidl
+            name: punctuation.definition.string.begin.idl
           '3':
-            name: string.quoted.double.aidl
+            name: string.quoted.double.idl
           '4':
-            name: punctuation.definition.string.end.aidl
-      - name: punctuation.terminator.aidl
+            name: punctuation.definition.string.end.idl
+      - name: punctuation.terminator.idl
         match: ;
-      - name: meta.enum.aidl
+      - name: meta.enum.idl
         begin: '(enum)\s+([_a-zA-Z][_a-zA-Z0-9]*)\s*(\{)'
         beginCaptures:
           '1':
-            name: storage.type.enum.aidl
+            name: storage.type.enum.idl
           '2':
-            name: entity.name.type.enum.aidl
+            name: entity.name.type.enum.idl
           '3':
-            name: punctuation.section.braces.begin.aidl
+            name: punctuation.section.braces.begin.idl
         end: '(\})'
         endCaptures:
           '1':
-            name: punctuation.section.braces.end.aidl
+            name: punctuation.section.braces.end.idl
         patterns:
           - include: '#enum_decl_body'
-      - name: meta.union.aidl
+      - name: meta.union.idl
         match: >-
           (union)\s+((?:[_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))*)\s*(?:(<)((:?[_a-zA-Z][_a-zA-Z0-9]*)(:?,\s+[_a-zA-Z][_a-zA-Z0-9]*)*)(>)\s*)?(\{)
         captures:
           '1':
-            name: storage.type.union.aidl
+            name: storage.type.union.idl
           '2':
-            name: entity.name.type.union.aidl
+            name: entity.name.type.union.idl
           '3':
-            name: punctuation.definition.generic.begin.aidl
+            name: punctuation.definition.generic.begin.idl
           '4':
-            name: entity.name.other.aidl
+            name: entity.name.other.idl
           '5':
-            name: punctuation.definition.generic.end.aidl
+            name: punctuation.definition.generic.end.idl
           '6':
-            name: punctuation.section.braces.begin.aidl
+            name: punctuation.section.braces.begin.idl
       - include: '#comments'
       - include: '#constant_decl'
       - include: '#method_decl'
@@ -135,138 +135,138 @@ repository:
   type:
     patterns:
       - match: \b(void|boolean|byte|char|short|int|long|float|double)\b
-        name: storage.type.aidl
+        name: storage.type.idl
       - match: \b(unsigned char|unsigned short|unsigned int|unsigned long)\b
-        name: storage.type.aidl
+        name: storage.type.idl
       - match: >-
           \b(FileDescriptor|IRemoteObject|List|Map|String)\b
-        name: support.class.aidl
+        name: support.class.idl
       - match: '\[\]'
-        name: punctuation.aidl
-      - name: meta.generic.aidl
+        name: punctuation.idl
+      - name: meta.generic.idl
         begin: (\<)
         beginCaptures:
           '1':
-            name: punctuation.definition.generic.begin.aidl
+            name: punctuation.definition.generic.begin.idl
         end: (\>)
         endCaptures:
           '1':
-            name: punctuation.definition.generic.end.aidl
+            name: punctuation.definition.generic.end.idl
         patterns:
           - match: ','
-            name: punctuation.separator.type.aidl
+            name: punctuation.separator.type.idl
           - include: '#type'
   import:
     patterns:
       - begin: (import)
         beginCaptures:
           '1':
-            name: keyword.aidl
+            name: keyword.idl
         patterns:
           - match: '(([_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))*)'
-            name: entity.name.type.aidl
+            name: entity.name.type.idl
         end: (;)
         endCaptures:
           '1':
-            name: punctuation.terminator.aidl
+            name: punctuation.terminator.idl
   enum_decl_body:
     patterns:
       - include: '#comments'
-      - name: keyword.operator.assignment.aidl
+      - name: keyword.operator.assignment.idl
         match: =
       - include: '#const_expr'
-      - name: variable.other.aidl
+      - name: variable.other.idl
         match: '[_a-zA-Z][_a-zA-Z0-9]*'
   constant_decl:
     patterns:
-      - name: meta.constant.aidl
+      - name: meta.constant.idl
         begin: (const)
         beginCaptures:
           '1':
-            name: storage.type.constant.aidl
+            name: storage.type.constant.idl
         patterns:
-          - name: keyword.operator.assignment.aidl
+          - name: keyword.operator.assignment.idl
             match: =
           - include: '#comments'
           - include: '#type'
           - include: '#const_expr'
-          - name: entity.name.constant.aidl
+          - name: entity.name.constant.idl
             match: '[_a-zA-Z][_a-zA-Z0-9]*'
         end: (;)
         endCaptures:
           '1':
-            name: punctuation.terminator.aidl
+            name: punctuation.terminator.idl
   variable_decl:
     patterns:
-      - name: keyword.operator.assignment.aidl
+      - name: keyword.operator.assignment.idl
         match: =
       - include: '#type'
       - include: '#const_expr'
-      - name: variable.other.aidl
+      - name: variable.other.idl
         match: '[_a-zA-Z][_a-zA-Z0-9]*'
-      - name: punctuation.terminator.aidl
+      - name: punctuation.terminator.idl
         match: ;
   method_decl:
     patterns:
       - include: '#type'
-      - name: storage.modifier.aidl
+      - name: storage.modifier.idl
         match: oneway|cacheable|ipccode|ipcincapacity|ipcoutcapacity
-      - name: keyword.operator.assignment.aidl
+      - name: keyword.operator.assignment.idl
         match: =
-      - name: punctuation.terminator.aidl
+      - name: punctuation.terminator.idl
         match: ;
-      - contentName: meta.function.parameters.aidl
+      - contentName: meta.function.parameters.idl
         begin: '([_a-zA-Z][_a-zA-Z0-9]*)\s*(\()'
         beginCaptures:
           '1':
-            name: entity.name.function.aidl
+            name: entity.name.function.idl
           '2':
-            name: punctuation.definition.parameters.begin.aidl
+            name: punctuation.definition.parameters.begin.idl
         end: (\))
         endCaptures:
           '1':
-            name: punctuation.definition.parameters.end.aidl
+            name: punctuation.definition.parameters.end.idl
         patterns:
-          - name: punctuation.separator.parameter.method.aidl
+          - name: punctuation.separator.parameter.method.idl
             match: ','
-          - name: storage.modifier.aidl
+          - name: storage.modifier.idl
             match: \b(in|out|inout)\b
           - include: '#type'
-          - name: variable.parameter.aidl
+          - name: variable.parameter.idl
             match: '[_a-zA-Z][_a-zA-Z0-9]*'
   const_expr:
     patterns:
       - include: '#numeric'
       - match: ('.')
-        name: constant.character.aidl
+        name: constant.character.idl
       - match: '(")([^\"]*)(")'
-        name: meta.string.aidl
+        name: meta.string.idl
         captures:
           '1':
-            name: punctuation.definition.string.begin.aidl
+            name: punctuation.definition.string.begin.idl
           '2':
-            name: string.quoted.double.aidl
+            name: string.quoted.double.idl
           '3':
-            name: punctuation.definition.string.end.aidl
+            name: punctuation.definition.string.end.idl
       - match: (true|false)
-        name: constant.language.aidl
-      - name: keyword.operator.logical.aidl
+        name: constant.language.idl
+      - name: keyword.operator.logical.idl
         match: '([!<>]|&&|\|\||<=|>=|==|!=)'
-      - name: keyword.operator.bitwise.aidl
+      - name: keyword.operator.bitwise.idl
         match: '([&|~\^]|<<|>>)'
-      - name: keyword.operator.arithmetic.aidl
+      - name: keyword.operator.arithmetic.idl
         match: '([+*/%\-])'
-      - name: meta.braces.aidl
+      - name: meta.braces.idl
         begin: '(\{})'
         beginCaptures:
           '1':
-            name: punctuation.section.braces.begin.aidl
+            name: punctuation.section.braces.begin.idl
         end: '(\})'
         endCaptures:
           '1':
-            name: punctuation.section.braces.end.aidl
+            name: punctuation.section.braces.end.idl
         patterns:
-          - name: punctuation.separator.aidl
+          - name: punctuation.separator.idl
             match: ','
           - include: '#const_expr'
   multi_line_comment:
@@ -274,40 +274,40 @@ repository:
       - begin: (/\*\*)
         beginCaptures:
           '1':
-            name: punctuation.definition.comment.aidl
-        name: comment.block.documentation.aidl
+            name: punctuation.definition.comment.idl
+        name: comment.block.documentation.idl
         end: (\*/)
         endCaptures:
           '1':
-            name: punctuation.definition.comment.aidl
+            name: punctuation.definition.comment.idl
       - begin: (/\*)
         beginCaptures:
           '1':
-            name: punctuation.definition.comment.aidl
-        name: comment.block.aidl
+            name: punctuation.definition.comment.idl
+        name: comment.block.idl
         end: (\*/)
         endCaptures:
           '1':
-            name: punctuation.definition.comment.aidl
+            name: punctuation.definition.comment.idl
   numeric:
     patterns:
       - match: '(0[x\x{007c}X][0-9a-fA-F]+[lL]?)'
-        name: constant.numeric.hex.aidl
+        name: constant.numeric.hex.idl
       - match: >-
           ([0-9]*\.[0-9]+([eE][-\x{002b}]?[0-9]+)?f?|[0-9]*\.?[0-9]+([eE][-\x{002b}]?[0-9]+)?f)
-        name: constant.numeric.float.aidl
+        name: constant.numeric.float.idl
       - match: '([0-9]+[lL]?)'
-        name: constant.numeric.decimal.aidl
+        name: constant.numeric.decimal.idl
   package:
     patterns:
       - begin: (package)
         beginCaptures:
           '1':
-            name: keyword.aidl
+            name: keyword.idl
         patterns:
           - match: '(([_a-zA-Z][_a-zA-Z0-9]*)(?:\.([_a-zA-Z][_a-zA-Z0-9]*))+)'
-            name: entity.name.namespace.aidl
+            name: entity.name.namespace.idl
         end: (;)
         endCaptures:
           '1':
-            name: punctuation.terminator.aidl
+            name: punctuation.terminator.idl
