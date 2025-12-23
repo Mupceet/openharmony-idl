@@ -155,10 +155,12 @@ repository:
   type:
     patterns:
       - include: '#annotation'
-      - match: \b(void|boolean|byte|char|int|long|float|double)\b
+      - match: \b(void|boolean|byte|char|short|int|long|float|double)\b
+        name: storage.type.aidl
+      - match: \b(unsigned char|unsigned short|unsigned int|unsigned long)\b
         name: storage.type.aidl
       - match: >-
-          \b(CharSequence|FileDescriptor|IBinder|List|Map|ParcelableHolder|ParcelFileDescriptor|String)\b
+          \b(FileDescriptor|IRemoteObject|List|Map|String)\b
         name: support.class.aidl
       - match: '\[\]'
         name: punctuation.aidl
